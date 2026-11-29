@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(img|detail|family)/(.*)",
+      "source": "/(img|detail|family|og|video)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -32,6 +32,53 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/p/1",
+      "destination": "/p/01",
+      "permanent": true
+    },
+    {
+      "source": "/p/2",
+      "destination": "/p/02",
+      "permanent": true
+    },
+    {
+      "source": "/p/3",
+      "destination": "/p/03",
+      "permanent": true
+    },
+    {
+      "source": "/p/4",
+      "destination": "/p/04",
+      "permanent": true
+    },
+    {
+      "source": "/p/5",
+      "destination": "/p/05",
+      "permanent": true
+    },
+    {
+      "source": "/p/6",
+      "destination": "/p/06",
+      "permanent": true
+    },
+    {
+      "source": "/p/7",
+      "destination": "/p/07",
+      "permanent": true
+    },
+    {
+      "source": "/p/8",
+      "destination": "/p/08",
+      "permanent": true
+    },
+    {
+      "source": "/p/9",
+      "destination": "/p/09",
+      "permanent": true
     }
   ]
 }
