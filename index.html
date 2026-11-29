@@ -2980,7 +2980,7 @@ function watchStage(st){ var i = st.querySelector('img'); if (!i) return; if (i.
 })();
 </script>
 <script>
-/* hero film: play once and hold on the logo; reduced motion shows the logo frame only */
+/* hero film: plays on repeat, pausing on the logo; reduced motion shows the logo frame only */
 (function(){
   var v=document.getElementById('heroVid'), wrap=v&&v.parentNode, btn=document.getElementById('heroReplay');
   if(!v) return;
@@ -2988,7 +2988,8 @@ function watchStage(st){ var i = st.querySelector('img'); if (!i) return; if (i.
   function end(){ wrap.classList.add('done'); }
   if(calm){ v.removeAttribute('autoplay'); v.pause(); v.poster='video/hero-horse-end.jpg';
     v.addEventListener('loadedmetadata',function(){ try{ v.currentTime=Math.max(0,v.duration-0.05); }catch(e){} end(); },{once:true}); }
-  v.addEventListener('ended',end);
+  v.addEventListener('ended',function(){ if(calm){ end(); return; }   /* hold on the logo, then play again */
+    setTimeout(function(){ v.currentTime=0; var q=v.play(); if(q&&q.catch) q.catch(end); }, 3000); });
   btn.addEventListener('click',function(){ wrap.classList.remove('done'); v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(end); });
   var p=!calm&&v.play&&v.play(); if(p&&p.catch) p.catch(end);   /* autoplay blocked: show the replay button */
 })();
