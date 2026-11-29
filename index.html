@@ -2397,13 +2397,11 @@ h1,h2,h3{letter-spacing:0}
 
 /* ---------- 5. home hero ---------- */
 @media (min-width:900px){#home .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(36px,5vw,88px)}}
-#home .hero-fig{position:relative;justify-self:end;width:min(100%,660px);margin:0;padding:10px;border-radius:30px;
-  background:var(--lg-fill-d);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-  border:1px solid var(--lg-edge-d);box-shadow:var(--lg-hl-d),var(--lg-sh-d);transform:translateY(var(--py,0px))}
+#home .hero-fig{position:relative;justify-self:end;width:min(100%,640px);margin:0;transform:translateY(var(--py,0px))}
 #home .hero-fig{animation-fill-mode:backwards}
-#home .hv{width:100%;aspect-ratio:16/9;border-radius:21px;box-shadow:none}
+#home .hv{width:100%;aspect-ratio:16/9;border-radius:22px;box-shadow:0 34px 70px -30px rgba(5,8,25,.75),0 0 0 1px rgba(255,255,255,.08)}
 #home .hv-v{object-fit:cover;object-position:50% 50%}
-#home .hv::after{border-radius:21px}
+#home .hv::after{border-radius:22px}
 .hv:hover{transform:none;box-shadow:none}
 .hv:hover .hv-v{transform:none;filter:none}
 .hero-note{position:absolute;left:clamp(-56px,-3.4vw,-20px);bottom:clamp(-40px,-2.8vw,-22px);display:grid;gap:3px;padding:14px 20px 13px;border-radius:18px 18px 18px 6px;
@@ -2573,7 +2571,7 @@ html.js #collection .prod .info,html.js #collection .prod .acts{padding-inline:8
 /* ---------- 17. fallbacks ---------- */
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
   .make-in,.fg-item,html.js #collection .prod,.salon .feat,.form,.inq-opt,.hero-note,#contact .pk-open,.cc-cat{background:#FDFCF9}
-  #home .hero-fig,.at-journey,.at-details figure,.final-in{background:rgba(52,60,108,.92)}
+  .at-journey,.at-details figure,.final-in{background:rgba(52,60,108,.92)}
   .hdr{background:var(--navy)}.wa-float{background:var(--navy)}.wa-bar{background:rgba(21,25,54,.96)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -2599,7 +2597,6 @@ html.js #collection .prod .info,html.js #collection .prod .acts{padding-inline:8
 /* ---------- 19. phone: composed for the hand, not shrunk ---------- */
 @media (max-width:599px){
   #home .hero.dome .hero-grid{padding-block:28px 132px}
-  #home .hero-fig{padding:7px;border-radius:22px}
   #home .hv,#home .hv::after{border-radius:16px}
   .hero-note{left:12px;bottom:-20px;padding:10px 14px;border-radius:14px 14px 14px 5px}
   .hn-k{font-size:16px}.hn-v{font-size:9px}
@@ -2659,7 +2656,7 @@ html.js #collection .prod .info,html.js #collection .prod .acts{padding-inline:8
           <a class="btn btn-line" href="#story">Discover our story</a>
         </div>
       </div>
-      <figure class="hero-fig hero-logo fade d1"><div class="hv"><video class="hv-v" id="heroVid" autoplay muted playsinline preload="auto" poster="video/hero-horse-poster.jpg" width="1280" height="720" aria-label="A gilded horse sculpture gallops, rears onto its pedestal and becomes the HyDecor logo"><source src="video/hero-horse.webm" type="video/webm"><source src="video/hero-horse.mp4" type="video/mp4" media="(min-width:900px)"><source src="video/hero-horse-1280.mp4" type="video/mp4"></video><button type="button" class="hv-replay" id="heroReplay" aria-label="Play the video again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div><div class="hero-note" aria-hidden="true"><span class="hn-k">Since 1918</span><span class="hn-v">Four generations · Lebanon</span></div></figure>
+      <figure class="hero-fig hero-logo fade d1"><div class="hv"><video class="hv-v" id="heroVid" autoplay muted playsinline preload="auto" poster="video/hero-horse-poster.jpg" width="1280" height="720" aria-label="A gilded horse sculpture gallops, rears onto its pedestal and becomes the HyDecor logo"><source src="video/hero-horse.webm" type="video/webm"><source src="video/hero-horse.mp4" type="video/mp4" media="(min-width:900px)"><source src="video/hero-horse-1280.mp4" type="video/mp4"></video><button type="button" class="hv-replay" id="heroReplay" aria-label="Play the video again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div></figure>
     </div>
   </div>
 
