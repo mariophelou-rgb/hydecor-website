@@ -3152,7 +3152,7 @@ function watchStage(st){ var i = st.querySelector('img'); if (!i) return; if (i.
   var v = document.createElement('video');
   v.muted = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.loop = true;
   v.poster = 'video/generations-door-poster.jpg';
-  v.innerHTML = '<source src="video/generations-door.webm" type="video/webm"><source src="video/generations-door.mp4" type="video/mp4">';
+  v.innerHTML = '<source src="video/generations-door.webm" type="video/webm"><source src="video/generations-door.mp4" type="video/mp4">'; v.addEventListener('loadedmetadata', function(){ if (v.currentTime < 0.8) try { v.currentTime = 0.8; } catch(e){} }, {once: true});
   inner.appendChild(v);
   var x = document.createElement('button'); x.type = 'button'; x.className = 'door-x'; x.setAttribute('aria-label', 'Close the door'); x.textContent = '×';
   inner.appendChild(x);
@@ -3168,8 +3168,11 @@ function watchStage(st){ var i = st.querySelector('img'); if (!i) return; if (i.
   door.parentNode.insertBefore(cue, door.nextSibling);
   function open(){ if (door.classList.contains('open')) return;
     door.classList.add('open'); door.setAttribute('aria-expanded', 'true'); cue.textContent = 'Four generations';
-    v.preload = 'auto'; try { v.currentTime = 0; } catch(e){}
-    setTimeout(function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }, calm ? 0 : 650); }
+    v.preload = 'auto'; try { v.currentTime = 0.8; } catch(e){}
+    setTimeout(function(){ var t0 = v.currentTime, p = v.play(); if (p && p.catch) p.catch(function(){});
+      setTimeout(function(){ if (door.classList.contains('open') && (v.error || v.currentTime <= t0 + 0.05) && !v.dataset.mp4){
+        v.dataset.mp4 = '1'; v.src = 'video/generations-door.mp4'; v.load(); try { v.currentTime = 0.8; } catch(e){}
+        var q = v.play(); if (q && q.catch) q.catch(function(){}); } }, 2500); }, calm ? 0 : 650); }
   function close(e){ if (e) e.stopPropagation();
     door.classList.remove('open'); door.setAttribute('aria-expanded', 'false'); cue.textContent = 'Open the door';
     setTimeout(function(){ v.pause(); }, 900); door.focus({preventScroll:true}); }
